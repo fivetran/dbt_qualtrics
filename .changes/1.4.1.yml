@@ -1,5 +1,5 @@
 version: 1.4.1
-pr_number: 40
+pr_number: 41
 bug_fixes:
 - description: Fixes duplicate Research Core contacts in `qualtrics__contact`. When
     `qualtrics__using_core_contacts` is enabled, a contact on more than one mailing
