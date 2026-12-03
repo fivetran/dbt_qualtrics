@@ -1,0 +1,18 @@
+version: 1.4.1
+pr_number: 42
+bug_fixes:
+- description: Fixes duplicate Research Core contacts in `qualtrics__contact`. When
+    `qualtrics__using_core_contacts` is enabled, a contact on more than one mailing
+    list appeared once per mailing list. The model now has one row per Research Core
+    contact, using the contact's most recently synced record for its attributes and
+    `created_at`. The `mailing_list_ids` and `count_mailing_lists_*` fields still
+    cover all of the contact's mailing lists. XM Directory contacts are unchanged.
+under_the_hood:
+- description: Adds a `dbt_utils.unique_combination_of_columns` test on `qualtrics__contact`
+    for `source_relation`, `directory_id` and `contact_id`.
+- description: Adds a second mailing list for a Research Core contact to the `core_contact`
+    seed, so integration tests cover a contact on more than one list.
+contributors:
+- github_handle: rahulsjha
+  pr_number: 40
+date: '2026-12-04'
