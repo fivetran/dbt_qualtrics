@@ -1,3 +1,17 @@
+# dbt_qualtrics v1.4.1
+
+[PR #42](https://github.com/fivetran/dbt_qualtrics/pull/42) includes the following updates:
+
+## Bug Fix
+- Fixes duplicate Research Core contacts in `qualtrics__contact`. When `qualtrics__using_core_contacts` is enabled, a contact on more than one mailing list appeared once per mailing list. The model now has one row per Research Core contact, using the contact's most recently synced record for its attributes and `created_at`. The `mailing_list_ids` and `count_mailing_lists_*` fields still cover all of the contact's mailing lists. XM Directory contacts are unchanged.
+
+## Under the Hood
+- Adds a `dbt_utils.unique_combination_of_columns` test on `qualtrics__contact` for `source_relation`, `directory_id` and `contact_id`.
+- Adds a second mailing list for a Research Core contact to the `core_contact` seed, so integration tests cover a contact on more than one list.
+
+## Contributors
+- [@rahulsjha](https://github.com/rahulsjha) ([PR #40](https://github.com/fivetran/dbt_qualtrics/pull/40))
+
 # dbt_qualtrics v1.4.0
 
 [PR #37](https://github.com/fivetran/dbt_qualtrics/pull/37) includes the following updates:
