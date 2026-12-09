@@ -7,6 +7,10 @@ bug_fixes:
     contact, using the contact's most recently synced record for its attributes and
     `created_at`. The `mailing_list_ids` and `count_mailing_lists_*` fields still
     cover all of the contact's mailing lists. XM Directory contacts are unchanged.
+- description: As a result, `count_contacts_created` in `qualtrics__daily_breakdown`
+    can go down for connections with Research Core contacts on more than one mailing
+    list. Before, such a contact could be counted on more than one day. It is now counted
+    once, on the day of its `created_at`.
 under_the_hood:
 - description: Adds a `dbt_utils.unique_combination_of_columns` test on `qualtrics__contact`
     for `source_relation`, `directory_id` and `contact_id`.
